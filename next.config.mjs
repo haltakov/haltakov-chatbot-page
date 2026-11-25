@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [{
+      source: "/projects/simple-photo-gallery",
+      destination: "/projects/simple-photo",
+      permanent: true,
+    }]
+  },
   experimental: {
     externalDir: true,
   },

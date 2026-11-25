@@ -18,9 +18,9 @@ The homepage exposes two WebMCP tools to visiting browser agents:
 
 - [SimplePost](https://haltakov.com/projects/simplepost)
 - [Simple Muscle](https://haltakov.com/projects/simple-muscle)
-- [SimpleListen](https://haltakov.com/projects/simple-listen)
+- [Simple Listen](https://haltakov.com/projects/simple-listen)
 - [Simple Unmark](https://haltakov.com/projects/simple-unmark)
-- [Simple Photo Gallery](https://haltakov.com/projects/simple-photo-gallery)
+- [Simple Photo](https://haltakov.com/projects/simple-photo)
 - [Simple Photo Gallery Core](https://haltakov.com/projects/simple-photo-gallery-core)
 - [Confidential API Keys](https://haltakov.com/projects/confidential-api-key)
 - [Leoline](https://haltakov.com/projects/leoline)

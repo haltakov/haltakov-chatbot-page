@@ -7,23 +7,23 @@ Here are the five Simple projects I build at Creafex Lab, plus some of my other 
 
 ### [SimplePost](https://simplepost.social)
 
-Connect your social accounts to the assistant you already use, such as ChatGPT or Claude. You can draft a post in chat, preview how it will look on each platform, then schedule or publish it.
+Draft in ChatGPT or Claude, preview each post, and schedule it across 10 social networks from the same chat.
 
 ### [Simple Muscle](https://simplemuscle.ai)
 
-Log strength workouts on your iPhone or Apple Watch. Connect your AI assistant to create workout plans and review your training history.
+Plan workouts with ChatGPT or Claude, log sets on your iPhone or Apple Watch, and ask your assistant to adjust your next session.
 
-### [SimpleListen](https://simplelisten.com)
+### [Simple Listen](https://simplelisten.com)
 
-Turn articles, newsletters, notes, and AI research into narrated episodes in your own private podcast feed. Pick a voice and listen in the podcast app you already use.
+Turn articles, newsletters, and long AI answers into narrated episodes in your private feed. Listen in the podcast app you already use.
 
 ### [Simple Unmark](https://simpleunmark.com)
 
-A web app that removes invisible Unicode characters and unusual spacing from AI-generated text. It also rewrites the text to reduce statistical watermark patterns while preserving the meaning.
+Strip invisible characters and rephrase text to reduce statistical watermark patterns. Private mode keeps the input and output out of the database and analytics.
 
-### [Simple Photo Gallery](https://simple.photo)
+### [Simple Photo](https://simple.photo)
 
-Build a photo story with sections and captions, then share it as a public or private gallery. The free [open-source CLI](https://github.com/SimplePhotoGallery/core) generates static galleries you can host yourself.
+AI picks the best shots from your camera roll, hides near-duplicates, and groups photos and videos into a gallery you can review and share. The [open-source CLI](https://github.com/SimplePhotoGallery/core) builds static galleries you can host yourself.
 
 ### [Chatbot Page](https://github.com/haltakov/chatbot-page)
 
@@ -31,7 +31,7 @@ A free and open-source library that allows you to easily create pages like that 
 
 ### [Leoline](https://leoline.fun)
 
-An AI storyteller for kids. Children talk to a cute orange rabbit, and Leoline creates safe, age-appropriate, longer-form stories.
+Kids tell Leoline what they want to hear. The orange rabbit tells a story aloud, using the age, interests, and story rules their parents choose.
 
 ### [Confidential API Keys](https://github.com/haltakov/confidential-api-key)
 

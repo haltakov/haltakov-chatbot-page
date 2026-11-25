@@ -63,7 +63,7 @@ export default function AboutPage() {
           </p>
           <p>
             Today I run Creafex Lab, where I build products including
-            SimplePost, Simple Muscle, Simple Unmark, Simple Photo Gallery, and
+            SimplePost, Simple Muscle, Simple Listen, Simple Unmark, Simple Photo, and
             Leoline.
           </p>
 

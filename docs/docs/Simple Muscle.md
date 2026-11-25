@@ -1,6 +1,6 @@
 # Simple Muscle
 
-Simple Muscle is an AI workout tracker for iPhone created by Vladimir Haltakov and Creafex Lab. It connects the AI assistant a person already uses to structured workout plans, logged sets, and training history.
+Simple Muscle is an AI-connected workout tracker for iPhone and Apple Watch created by Vladimir Haltakov and Creafex Lab. It connects the AI assistant a person already uses to structured workout plans, logged sets, and training history.
 
 - Canonical website: https://simplemuscle.ai/
 - App Store: https://apps.apple.com/app/id6787905614
@@ -9,21 +9,17 @@ Simple Muscle is an AI workout tracker for iPhone created by Vladimir Haltakov a
 
 ## What it does
 
-- The free core iPhone tracker works offline and includes unlimited workouts and exercises, a rest timer, Live Activity, history, and charts.
-- It tracks exercises, sets, reps, weight, duration, rest time, and completed sessions.
-- It connects ChatGPT, Claude, OpenClaw, and other Model Context Protocol (MCP)-compatible assistants.
-- An authorized assistant can create, update, archive, or delete workout plans and can read completed training history for progress analysis and plan updates.
-- Completed training history is read-only to connected assistants.
-- A free web dashboard and the MCP connection are available independently of the iOS subscription.
-- The optional paid iOS plan adds cloud backup and continuous synchronization between the iPhone app, web dashboard, and connected assistants after its trial.
+- The free core tracker works offline and includes more than 400 exercises, workout templates, custom exercises, rest timers, history, weekly summaries, and progress charts.
+- It tracks planned and completed sets, reps, weight, duration, rest time, workouts, and sessions.
+- The iPhone app provides a Lock Screen Live Activity and Dynamic Island controls during active workouts.
+- The Apple Watch app can start saved workouts, adjust weight, reps, or duration, complete sets, and manage rest periods from the wrist.
+- Completed workouts can optionally be saved to Apple Health.
+- A web dashboard can show workouts and recent completed history.
 
-## How the assistant connection works
+## Assistant connection
 
-1. The user authorizes a compatible AI assistant.
-2. The assistant creates or updates a workout plan in chat.
-3. The user performs and logs the workout in the iPhone app.
-4. The assistant can request the completed structured training history before suggesting changes.
+Simple Muscle exposes an OAuth-protected remote MCP server for ChatGPT, Claude, OpenClaw, and other compatible assistants. After explicit authorization, a connected assistant can create and modify planned workout templates and request completed training history for progress analysis. Completed workout history remains read-only to connected assistants.
 
-Simple Muscle does not bundle a separate proprietary AI coach. It lets the user choose the assistant they already use. Connecting does not automatically upload all workout data in bulk; data is returned when the authorized assistant requests it.
+The web dashboard and MCP connection are available independently of the iOS subscription. The optional iOS plan keeps iPhone data backed up and continuously synchronized with the web dashboard and connected services after its trial. Without sync, newly logged local workouts do not automatically become current remote context.
 
-Simple Muscle does not sell workout data or use it for advertising. The connected assistant's own privacy, retention, model-training, and account-control practices apply to any data it receives.
+Simple Muscle does not bundle a proprietary AI coach, sell workout data, or use it for advertising. Connecting an assistant does not upload all data in bulk; requested data is returned to an assistant the user has authorized. That assistant's own privacy and retention rules apply to data it receives.

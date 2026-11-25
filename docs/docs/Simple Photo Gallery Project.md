@@ -1,95 +1,34 @@
-# Simple Photo Gallery Project Summary
+# Simple Photo
 
-## 1\. Motivation and Problem
+Simple Photo turns collections of photos and videos into story-driven galleries. It began as Vladimir Haltakov's personal tool for travel stories and now has both a hosted visual product and an MIT-licensed open-source static generator.
 
-* The project originated from the desire to create online photo galleries for travel stories, allowing for sharing with friends/family and personal record-keeping.  
-* Existing solutions (e.g., Google Photos, OneDrive, Flickr) were found lacking:  
-  * Some were buggy or had "weird features" (e.g., OneDrive's full-screen photo viewing issues and lack of swipe).  
-  * User experience was not optimized for storytelling.  
-  * Lacked flexibility to add detailed descriptions to individual photos or groups of photos (e.g., grouping by city visited).
+- Hosted product: https://simple.photo/
+- Open-source Core: https://github.com/SimplePhotoGallery/core
+- npm package: https://www.npmjs.com/package/simple-photo-gallery
 
-## 2\. Simple Photo Gallery (Version 1\)
+## Why it exists
 
-### 2.1. Overview
+General photo-storage products made it easy to store images but did not provide enough control for narrative galleries. Vladimir wanted to group media by place or stage of a trip, add section descriptions and individual captions, choose the presentation, and share the result as one link that works well on phones and desktops.
 
-* A Python-based, command-line tool (CLI) created to address the identified needs.  
-* Installed via PIP.  
-* Generates static HTML, JavaScript, and CSS files, along with processed images.
+## Hosted product
 
-### 2.2. How it Works
+Simple Photo picks strong shots, hides near-duplicates, and groups photos and videos into sections. Use the built-in assistant or connect ChatGPT or Claude. Review the selections, rearrange the gallery, then share it publicly, by unlisted link, or by invitation.
 
-* Users prepare photos in a folder.  
-* The `gpg build` command is used to create and configure the gallery.  
-* Configuration is done through JSON files, allowing users to:  
-  * Add descriptions to photos (sourced from photo metadata/labels, e.g., from Lightroom, or manually entered).  
-  * Group photos (e.g., by topic or city).  
-  * Add descriptions for groups of photos.  
-  * Define a header image and header text/titles.
+The hosted platform provides a visual editor and managed hosting. Users can:
 
-### 2.3. Key Features
+- Upload photos and videos.
+- Organize media into titled sections with descriptions.
+- Add captions and choose a cover image.
+- Select and customize themes.
+- Publish publicly, share an unlisted link, or invite specific viewers.
+- Use custom domains and embed galleries on other websites on supported plans.
 
-* **Storytelling Focus:** Designed to add narrative context to photos.  
-* **Lightbox:** Includes a well-designed lightbox library for viewing photos, optimized for both mobile and desktop.  
-* **Video Support:** The lightbox library was extended to support videos.  
-* **Static Site Generation:** Produces a self-contained static website.  
-* **Self-Hosting:** Easy to host on various platforms like Vercel, Netlify, GitHub Pages, Cloudflare Pages.  
-* **No Hosting Service:** The tool itself does not provide hosting.
+Public and unlisted galleries can be viewed by link. The service advertises a ten-year hosting guarantee for published galleries even after a subscription ends.
 
-### 2.4. Usage
+The gallery editor also exposes WebMCP tools to compatible browser agents. An agent can read the current editor state and prepare a reversible proposal for titles, sections, ordering, cover choice, captions, or hiding weaker duplicates. The proposal must be visibly reviewed and approved, and the agent tools do not save or publish on their own.
 
-* Initially created for personal travel galleries.  
-* Allows sharing a link with friends and family to view galleries with photos grouped by topic, additional information for groups, and labels for each photo/video.
+## Open-source Core
 
-## 3\. Adoption and Community
+Simple Photo Gallery Core is a free TypeScript command-line tool and static generator. It scans a local folder of photos and videos, creates optimized thumbnails, and generates a responsive gallery website. The result can be self-hosted on GitHub Pages, Cloudflare Pages, Netlify, Vercel, or a conventional web host. Users can keep the default theme or build their own.
 
-### 3.1. Open Source and Reception
-
-* Launched as an open-source project on GitHub.  
-* A simple landing page was created.  
-* The tool has gained considerable usage.  
-* Positive feedback observed, including unprompted posts on Reddit recommending the project.
-
-### 3.2. Attribution and Discovery
-
-* Generated galleries include a small, removable "created by Simple Photo Gallery" link at the bottom.  
-* Many users keep this link, which has helped discover various use cases by searching for this phrase on Google.  
-* **Diverse Uses:**  
-  * Personal photo hosting.  
-  * Professional websites to showcase products.
-
-### 3.3. Maintenance and Development
-
-* Development on the Python version has slowed over the past 2-3 years due to the creator's limited time.  
-* A community member is now helping maintain the Python project by fixing bugs and adding testing features.
-
-### 3.4. Challenges of Version 1
-
-* The tool is technically demanding:  
-  * Requires CLI usage.  
-  * Involves editing JSON configuration files.  
-* Despite the technical barrier, its adoption indicates it provides significant value.
-
-## 4\. Future Plans (Version 2\)
-
-### 4.1. Technical Rewrite
-
-* Plan to rewrite the entire tool in JavaScript, using React to create a static app.  
-* **Goal:** Increase flexibility and make it easier to add new features.
-
-### 4.2. Visual Editor
-
-* A visual editor for managing photos and labels is planned.  
-* **Goal:** Eliminate the need for manual JSON file editing, making the tool more user-friendly.
-
-### 4.3. Hosting Service
-
-* Intention to offer an optional hosting service for a small fee.  
-* Users would be able to use the editor online and host their galleries through this service if they prefer not to self-host.
-
-### 4.4. Encryption Features
-
-* Plan to add encryption features:  
-  * Password protection for galleries.  
-  * Actual encryption of photos, with decryption occurring in the browser.  
-  * **Goal:** Enhance privacy for sharing sensitive photos.
-
+The earlier version was a Python CLI. The current Core project is the maintained TypeScript implementation, while the hosted product is the managed option for people who do not want to use a command line or run their own hosting.

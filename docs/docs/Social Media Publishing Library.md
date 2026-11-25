@@ -1,75 +1,42 @@
-# One-Time Payment Social Media Publishing Library
+# SimplePost
 
-## I. Project Concept
+SimplePost is an AI-native social publishing product and an MIT-licensed, open-source posting stack created by Vladimir Haltakov and Creafex Lab.
 
-The project is a software library designed for publishing various types of content (text, images, video) across multiple social media platforms. Supported platforms include:
+- Hosted product: https://simplepost.social/
+- Developer platform: https://simplepost.dev/
+- Source code: https://github.com/simple-post/core
 
-* X (formerly Twitter)  
-* YouTube (including YouTube Shorts)  
-* Facebook Pages  
-* Instagram (including Instagram Threads)  
-* TikTok  
-* Pinterest  
-* LinkedIn  
-* Other relevant platforms as they emerge
+## Hosted product
 
-## II. Problem Addressed
+The hosted scheduler connects ChatGPT, Claude, OpenClaw, and other compatible assistants to a user's social accounts. A user can develop an idea in the assistant they already use, create platform-specific versions, validate and preview them, then schedule or publish without moving the writing workflow into another bundled AI editor.
 
-This library aims to provide an alternative to existing solutions:
+The hosted product currently supports ten social networks:
 
-* **Direct Social Media APIs:**  
-  * Challenging due to highly varied implementations across platforms.  
-  * Lack of SDKs for some platforms.  
-  * Complex and time-consuming setup for authentication, API keys, often requiring creation of separate "apps."  
-* **Existing API Services:**  
-  * Offer ease of use (simple API calls after initial setup).  
-  * Major drawback: Require ongoing subscription payments, which can be expensive.  
-* **UI-based Scheduling Services:** Some offer APIs but share similar limitations.
+- X
+- LinkedIn
+- Instagram
+- Facebook
+- Threads
+- Bluesky
+- TikTok
+- YouTube
+- Pinterest
+- Telegram
 
-## III. Proposed Solution & Unique Selling Proposition (USP)
+SimplePost handles account connections, platform-specific validation, media rules, previews, editing, scheduling, and delivery. It does not bundle its own AI writer.
 
-* **Model:** A software library offered with a **one-time payment**. Users pay for the product itself, not an ongoing service.  
-* **Delivery:** Purchasers receive access to a **private GitHub repository** containing all the code, which they can use as they wish.  
-* **Core Benefit:** A cost-effective solution providing developers with full control over their social media publishing integration, avoiding recurring fees.
+## Open-source developer stack
 
-## IV. Product Components
+The public repository provides one TypeScript-powered posting model through five interfaces:
 
-The private GitHub repository will include:
+1. TypeScript SDK for applications and agents.
+2. HTTP API server for services and non-TypeScript systems.
+3. Scheduler app for account connections, human preview, and scheduling.
+4. CLI for terminal workflows, scripts, CI, and coding agents.
+5. MCP server for ChatGPT, Claude, Cursor, and other compatible AI clients.
 
-1. **TypeScript Library:**  
-     
-   * Contains classes and logic for publishing content.  
-   * Features a unified abstraction layer, providing a consistent interface for developers across all supported social media platforms.  
-   * Designed for ease of use by developers.  
-   * Can be integrated as a private NPM package into other applications.
+The open-source stack also includes a DEV/Forem publisher, bringing its SDK platform list to eleven. Users can run, inspect, modify, and self-host the code with their own social-platform apps and credentials.
 
-   
+## Why it exists
 
-2. **Wrappers for Automation Platforms:**  
-     
-   * **Initial Support:** N8n (custom private N8n nodes for publishing).  
-   * **Future Expansion:** Support for other automation platforms like Airtable, Make, and others.  
-   * **Goal:** Enable easy integration into various automated pipelines and workflows.
-
-   
-
-3. **Detailed Documentation and Configuration Tools (Key Value Proposition):**  
-     
-   * This component is considered crucial and potentially the biggest value of the product.  
-   * **Focus:** Simplifying the often difficult and poorly documented setup of API keys and authentication tokens for social media platforms.  
-   * **Examples of complexities addressed:**  
-     * Facebook Pages: Guiding through the multi-step process to obtain a long-lived page key.  
-     * YouTube: Providing a pre-built solution for the OAuth2 flow required to get an API key, which users would otherwise have to implement themselves.  
-   * **Tools Provided:**  
-     * An internal application/page with implemented OAuth2 flows.  
-     * Simple "Connect" buttons (e.g., "Connect YouTube," "Connect X," "Connect Facebook") for one-click OAuth2 approval.  
-   * **Objective:** To make the setup process extremely simple for developers and offer the fastest way to get started with full control over the integration.
-
-## V. Initial Go-to-Market Strategy
-
-* **Project Name:** To be determined.  
-* **First Steps:**  
-  * Create a landing page.  
-  * Initially, no backend server will be developed.  
-  * Focus on building an email list or gathering subscription interest.
-
+Social APIs differ in authentication, media rules, limits, scheduling behavior, and errors. SimplePost hides those differences behind a consistent interface while keeping the underlying code available. The product separates the intelligence layer from the publishing layer: the user brings the assistant, while SimplePost specializes in reliable social delivery.
