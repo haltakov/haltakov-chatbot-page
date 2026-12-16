@@ -13,6 +13,8 @@ COPY --from=build /app/.next/standalone ./
 COPY --from=build --chown=65532:65532 /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 COPY --from=build /app/content ./content
+COPY lib/config/startup.cjs ./startup.cjs
 EXPOSE 3000
 HEALTHCHECK --interval=10s --timeout=5s --start-period=90s --retries=5 CMD ["/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>process.exit(r.status>=200&&r.status<400?0:1),()=>process.exit(1))"]
-CMD ["server.js"]
+COPY start-production.cjs ./start-production.cjs
+CMD ["start-production.cjs"]

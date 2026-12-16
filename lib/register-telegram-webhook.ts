@@ -1,3 +1,4 @@
+import { runtimeConfig } from "./config/runtime";
 declare global {
   // Avoid repeated setWebhook calls during dev hot reloads.
   // eslint-disable-next-line no-var
@@ -20,9 +21,9 @@ export function registerTelegramWebhookOnStartup(): Promise<void> {
   }
 
   globalThis.__chatbotTelegramWebhookStartup = registerTelegramWebhook({
-    botToken: process.env.TELEGRAM_BOT_TOKEN,
-    webhookUrl: process.env.TELEGRAM_WEBHOOK_URL,
-    secretToken: process.env.TELEGRAM_WEBHOOK_SECRET,
+    botToken: runtimeConfig.TELEGRAM_BOT_TOKEN,
+    webhookUrl: runtimeConfig.TELEGRAM_WEBHOOK_URL,
+    secretToken: runtimeConfig.TELEGRAM_WEBHOOK_SECRET,
     allowedUpdates: ["message"],
   })
     .then((result) => {
@@ -31,7 +32,7 @@ export function registerTelegramWebhookOnStartup(): Promise<void> {
         return
       }
 
-      if (process.env.TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_WEBHOOK_URL) {
+      if (runtimeConfig.TELEGRAM_BOT_TOKEN || runtimeConfig.TELEGRAM_WEBHOOK_URL) {
         console.info(`[haltakov-chatbot-page] Skipped Telegram webhook registration: ${result.skipped}`)
       }
     })

@@ -1,3 +1,4 @@
+import { runtimeConfig } from "../../../lib/config/runtime";
 import {
   createChatbotErrorResponse,
   handleTelegramOperatorWebhook,
@@ -6,7 +7,7 @@ import { chatbotLiveReplyStore } from "@/lib/chatbot-live-replies"
 
 export async function POST(request: Request) {
   try {
-    const chatId = process.env.TELEGRAM_CHAT_ID
+    const chatId = runtimeConfig.TELEGRAM_CHAT_ID
 
     if (!chatId) {
       return Response.json({
@@ -18,8 +19,8 @@ export async function POST(request: Request) {
     const result = await handleTelegramOperatorWebhook(request, {
       store: chatbotLiveReplyStore,
       chatId,
-      adminUserId: process.env.TELEGRAM_ADMIN_USER_ID,
-      secretToken: process.env.TELEGRAM_WEBHOOK_SECRET,
+      adminUserId: runtimeConfig.TELEGRAM_ADMIN_USER_ID,
+      secretToken: runtimeConfig.TELEGRAM_WEBHOOK_SECRET,
       authorName: "Real Vlad",
     })
 
