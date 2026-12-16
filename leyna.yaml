@@ -1,0 +1,17 @@
+schema: 1
+project: haltakov-chatbot
+provider: gcp
+environments:
+  prod:
+    projectId: creafexlab-secrets
+    secret: haltakov-chatbot-prod
+required:
+  - TELEGRAM_WEBHOOK_URL
+  - TELEGRAM_WEBHOOK_SECRET
+  - TELEGRAM_ADMIN_USER_ID
+  - OPENAI_API_KEY
+  - OPENAI_ORGANIZATION_ID
+  - OPENAI_PROJECT_ID
+  - OPENAI_VECTOR_STORE_ID
+  - TELEGRAM_BOT_TOKEN
+  - TELEGRAM_CHAT_ID
