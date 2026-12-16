@@ -1,3 +1,4 @@
+import { runtimeConfig } from "../../../lib/config/runtime";
 import {
   createChatbotErrorResponse,
   createTelegramNotifier,
@@ -8,8 +9,8 @@ import { chatbotLiveReplyStore } from "@/lib/chatbot-live-replies"
 export async function POST(request: Request) {
   try {
     const event = await readChatbotEventRequest(request)
-    const botToken = process.env.TELEGRAM_BOT_TOKEN
-    const chatId = process.env.TELEGRAM_CHAT_ID
+    const botToken = runtimeConfig.TELEGRAM_BOT_TOKEN
+    const chatId = runtimeConfig.TELEGRAM_CHAT_ID
 
     if (!botToken || !chatId) {
       return Response.json({

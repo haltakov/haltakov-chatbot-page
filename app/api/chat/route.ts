@@ -1,3 +1,4 @@
+import { runtimeConfig } from "../../../lib/config/runtime";
 import {
   ChatbotRequestError,
   type ChatbotModelProvider,
@@ -50,15 +51,15 @@ async function* streamOperatorModeMetadata() {
 }
 
 function createModelProvider(): ChatbotModelProvider | null {
-  if (!process.env.OPENAI_API_KEY) return null;
+  if (!runtimeConfig.OPENAI_API_KEY) return null;
 
   return createOpenAIResponsesProvider({
-    apiKey: process.env.OPENAI_API_KEY,
-    organization: process.env.OPENAI_ORGANIZATION_ID,
-    project: process.env.OPENAI_PROJECT_ID,
-    model: process.env.OPENAI_MODEL ?? "gpt-5.4-mini",
+    apiKey: runtimeConfig.OPENAI_API_KEY,
+    organization: runtimeConfig.OPENAI_ORGANIZATION_ID,
+    project: runtimeConfig.OPENAI_PROJECT_ID,
+    model: runtimeConfig.OPENAI_MODEL ?? "gpt-5.4-mini",
     systemPromptPath: "content/system-prompt.md",
-    vectorStoreIds: parseCsv(process.env.OPENAI_VECTOR_STORE_ID),
+    vectorStoreIds: parseCsv(runtimeConfig.OPENAI_VECTOR_STORE_ID),
   });
 }
 
