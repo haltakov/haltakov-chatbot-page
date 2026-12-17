@@ -1,4 +1,4 @@
-FROM node:22.23.4-alpine AS leyna
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS leyna
 ARG TARGETARCH
 RUN set -eu; case "$TARGETARCH" in \
       amd64) sha=25375cafb4cbeb757bc67af292fb5310decc3fae9deb964dbb083e6939c3dc59 ;; \
@@ -8,15 +8,15 @@ RUN set -eu; case "$TARGETARCH" in \
     wget -qO /leyna "https://github.com/CreafexLab/leyna/releases/download/v0.2.2/leyna_v0.2.2_linux_${TARGETARCH}"; \
     echo "$sha  /leyna" | sha256sum -c -; chmod 755 /leyna
 
-FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build
+FROM node:26.15.1-bookworm-slim@sha256:f0998f07e1c8e9b5a537a36d4ca451c4a396716763543034a03d417f437af702 AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:985b7a195968208e02e7af9713e0941b395b71a0cc861f218991076a73a28533
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=build /app/.next/standalone ./
