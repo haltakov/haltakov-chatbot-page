@@ -49,7 +49,7 @@ When configured, the backend sends chat requests to the model provider. The dire
 
 ## Run locally
 
-Use Node.js 22 and pnpm 10.0.0, the versions used by the repository's workflow and package-manager configuration.
+Use Node.js 26.15.1 and pnpm 10.0.0, the versions used by the repository's workflow and package-manager configuration.
 
 ```sh
 git clone https://github.com/haltakov/haltakov-chatbot-page.git
